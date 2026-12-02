@@ -454,7 +454,7 @@ class ImageBuilder(DockerBaseClass):
                 if secret['type'] == 'file':
                     args.extend(['--secret', 'id={id},type=file,src={src}'.format(id=secret['id'], src=secret['src'])])
                 if secret['type'] == 'env':
-                    args.extend(['--secret', 'id={id},type=env,env={env}'.format(id=secret['id'], env=secret['src'])])
+                    args.extend(['--secret', 'id={id},type=env,env={env}'.format(id=secret['id'], env=secret['env'])])
                 if secret['type'] == 'value':
                     # We pass values on using environment variables. The user has been warned in the documentation
                     # that they should only use this mechanism when being comfortable with it.
