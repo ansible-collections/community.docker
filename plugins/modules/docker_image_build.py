@@ -474,7 +474,7 @@ class ImageBuilder(DockerBaseClass):
                     src = secret["src"]
                     args.extend(["--secret", f"id={sid},type=file,src={src}"])
                 if secret["type"] == "env":
-                    env = secret["src"]
+                    env = secret["env"]
                     args.extend(["--secret", f"id={sid},type=env,env={env}"])
                 if secret["type"] == "value":
                     # We pass values on using environment variables. The user has been warned in the documentation
