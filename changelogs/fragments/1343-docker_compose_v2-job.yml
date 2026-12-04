@@ -1,0 +1,2 @@
+bugfixes:
+  - "docker_compose_v2 - recognize the ``Job`` resource type that Docker Compose reports for jobs declared under the top-level ``jobs`` element, instead of warning about an unknown resource type (https://github.com/ansible-collections/community.docker/issues/1343)."
