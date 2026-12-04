@@ -440,6 +440,18 @@ def test_parse_events(
 
 JSON_TEST_CASES: list[tuple[str, str, str, list[Event], list[str]]] = [
     (
+        # https://github.com/ansible-collections/community.docker/issues/1343
+        "job-compose-5",
+        "5.8.1",
+        '{"id":"Job meta-snapshot","status":"Working","text":"Creating"}\n'
+        '{"id":"Job meta-snapshot","status":"Done","text":"Created"}\n',
+        [
+            Event("job", "meta-snapshot", "Creating", "Working"),
+            Event("job", "meta-snapshot", "Created", "Done"),
+        ],
+        [],
+    ),
+    (
         "pull-compose-2",
         "2.40.3",
         '{"level":"warning","msg":"/tmp/ansible.f9pcm_i3.test/ansible-docker-test-3c46cd06-pull/docker-compose.yml: the attribute `version`'
