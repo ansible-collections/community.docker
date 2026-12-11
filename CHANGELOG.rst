@@ -4,6 +4,19 @@ Docker Community Collection Release Notes
 
 .. contents:: Topics
 
+v4.8.11
+=======
+
+Release Summary
+---------------
+
+Bugfix release.
+
+Bugfixes
+--------
+
+- docker_image_build - fix handling of ``secrets[].env`` (https://github.com/ansible-collections/community.docker/issues/1340, https://github.com/ansible-collections/community.docker/pull/1341).
+
 v4.8.10
 =======
 

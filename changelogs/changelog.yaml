@@ -2360,3 +2360,13 @@ releases:
       - 1337-compose.yml
       - 4.8.10.yml
     release_date: '2026-11-23'
+  4.8.11:
+    changes:
+      bugfixes:
+        - docker_image_build - fix handling of ``secrets[].env`` (https://github.com/ansible-collections/community.docker/issues/1340,
+          https://github.com/ansible-collections/community.docker/pull/1341).
+      release_summary: Bugfix release.
+    fragments:
+      - 1341-docker_image_build-env-secrets.yml
+      - 4.8.11.yml
+    release_date: '2026-12-11'
