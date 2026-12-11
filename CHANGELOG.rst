@@ -4,6 +4,20 @@ Docker Community Collection Release Notes
 
 .. contents:: Topics
 
+v5.4.2
+======
+
+Release Summary
+---------------
+
+Bugfix release.
+
+Bugfixes
+--------
+
+- docker_image_build - fix handling of ``secrets[].env`` (https://github.com/ansible-collections/community.docker/issues/1340, https://github.com/ansible-collections/community.docker/pull/1341).
+- docker_swarm - avoid registering the keys of the ``JoinTokens`` return value dictionary as secrets (https://github.com/ansible-collections/community.docker/issues/1346, https://github.com/ansible-collections/community.docker/pull/1348).
+
 v5.4.1
 ======
 
