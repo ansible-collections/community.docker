@@ -328,6 +328,24 @@ class AnsibleDockerClientBase(Client):
         except Exception as exc:  # pylint: disable=broad-exception-caught
             self.fail(f"Error inspecting container: {exc}")
 
+    def get_containers(self, params: dict | None) -> list[dict] | list:
+        """
+        Lookup all containers and return the inspection results.
+        """
+        result = []
+        try:
+            containers = self.get_json("/containers/json", params=params)
+            result = [
+                self.get_container_by_id(container["Id"]) for container in containers
+            ]
+
+        except SSLError as exc:
+            self._handle_ssl_error(exc)
+        except Exception as exc:  # pylint: disable=broad-exception-caught
+            self.fail(f"Error retrieving container list: {exc}")
+
+        return result
+
     def get_container(self, name: str | None) -> dict[str, t.Any] | None:
         """
         Lookup a container and return the inspection results.
