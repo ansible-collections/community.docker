@@ -235,10 +235,11 @@ class DockerPluginManager:
                 existing_options = parse_options(settings.get("Env"))
 
                 for key, value in self.parameters.plugin_options.items():
+                    # Compare with the value as it is sent to the daemon by prepare_options()
+                    expected_value = f"{value if value is not None else ''}"
                     if (
-                        (not existing_options.get(key) and value)
-                        or not value
-                        or value != existing_options[key]
+                        key not in existing_options
+                        or expected_value != existing_options[key]
                     ):
                         differences.add(
                             f"plugin_options.{key}",
