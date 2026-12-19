@@ -1023,7 +1023,8 @@ def _preprocess_ports(
                     "Maybe you forgot to use square brackets ([...]) around an IPv6 address?"
                 )
 
-            for bind, container_port_val in zip(port_binds, container_ports):
+            bind: tuple[str] | tuple[str, str | int]
+            for bind, container_port_val in zip(port_binds, container_ports):  # type: ignore[assignment]
                 idx = (
                     f"{container_port_val}/{protocol}"
                     if protocol
