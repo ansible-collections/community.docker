@@ -1,0 +1,2 @@
+bugfixes:
+  - "docker_swarm_service - use the ID of the swarm scoped network when a predefined network such as ``host`` is passed in ``networks``. Previously the ID of the local scoped network was used, which caused the module to report changes on every run (https://github.com/ansible-collections/community.docker/issues/13)."
