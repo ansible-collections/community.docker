@@ -2586,7 +2586,8 @@ class DockerServiceManager:
         }
         for network in self.client.module.params.get("networks") or []:
             name = network.get("name") if isinstance(network, dict) else network
-            if name not in local_names:
+            # Invalid entries are reported later by get_docker_networks().
+            if not isinstance(name, str) or name not in local_names:
                 continue
             try:
                 swarm_network = self.client.inspect_network(name, scope="swarm")

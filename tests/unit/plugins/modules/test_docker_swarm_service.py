@@ -430,6 +430,15 @@ def test_get_networks_names_ids_no_lookup_when_not_requested(mocker: t.Any) -> N
     client.inspect_network.assert_not_called()
 
 
+def test_get_networks_names_ids_skips_invalid_network_entries(
+    mocker: t.Any,
+) -> None:
+    client = _create_network_client(mocker, [[1, 2, 3], {"foo": "bar"}], {})
+    manager = docker_swarm_service.DockerServiceManager(client=client)
+    assert manager.get_networks_names_ids()["host"] == "local_host_id"
+    client.inspect_network.assert_not_called()
+
+
 def test_combine_command_args() -> None:
     """command + args combine into a single argv list for CLI-compatible mode."""
     combine = docker_swarm_service._combine_command_args
