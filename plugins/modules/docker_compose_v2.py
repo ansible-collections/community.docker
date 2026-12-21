@@ -408,6 +408,7 @@ actions:
       choices:
         - container
         - image
+        - job
         - network
         - service
         - unknown

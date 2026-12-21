@@ -151,6 +151,7 @@ class ResourceType:
     VOLUME = "volume"
     CONTAINER = "container"
     SERVICE = "service"
+    JOB = "job"
 
     @classmethod
     def from_docker_compose_event(cls, resource_type: str) -> t.Any:
@@ -160,6 +161,7 @@ class ResourceType:
             "Volume": cls.VOLUME,
             "Container": cls.CONTAINER,
             "Service": cls.SERVICE,
+            "Job": cls.JOB,
         }[resource_type]
 
 
@@ -171,7 +173,7 @@ _DRY_RUN_MARKER = "DRY-RUN MODE -"
 _RE_RESOURCE_EVENT = re.compile(
     r"^"
     r"\s*"
-    r"(?P<resource_type>Network|Image|Volume|Container)"
+    r"(?P<resource_type>Network|Image|Volume|Container|Job)"
     r"\s+"
     r"(?P<resource_id>\S+)"
     r"\s+"
