@@ -237,6 +237,14 @@ class ParseEnvFileTest(unittest.TestCase):
         assert get_parse_env_file == {"USER": "jdoe"}
         os.unlink(env_file)
 
+    def test_parse_env_file_indented_commented_line(self) -> None:
+        env_file = self.generate_tempfile(
+            file_content="USER=jdoe\n  #PASS=secret\n\t# comment\n"
+        )
+        get_parse_env_file = parse_env_file(env_file)
+        assert get_parse_env_file == {"USER": "jdoe"}
+        os.unlink(env_file)
+
     def test_parse_env_file_newline(self) -> None:
         env_file = self.generate_tempfile(file_content="\nUSER=jdoe\n\n\nPASS=secret")
         get_parse_env_file = parse_env_file(env_file)

@@ -476,11 +476,8 @@ def parse_env_file(env_file: str | os.PathLike) -> dict[str, str]:
 
     with open(env_file, "rt", encoding="utf-8") as f:
         for line in f:
-            if line[0] == "#":
-                continue
-
             line = line.strip()
-            if not line:
+            if not line or line[0] == "#":
                 continue
 
             parse_line = line.split("=", 1)
