@@ -378,6 +378,67 @@ def test_get_docker_networks() -> None:
         )
 
 
+def _create_network_client(
+    mocker: t.Any,
+    networks: list[t.Any] | None,
+    swarm_networks: dict[str, dict[str, str]],
+) -> t.Any:
+    def inspect_network(name: str, scope: str | None = None) -> dict[str, str]:
+        assert scope == "swarm"
+        if name not in swarm_networks:
+            raise docker_errors.NotFound("not found")
+        return swarm_networks[name]
+
+    client = mocker.MagicMock()
+    client.docker_py_version = docker_swarm_service.LooseVersion("7.1.0")
+    client.docker_api_version = docker_swarm_service.LooseVersion("1.45")
+    client.module.params = {"networks": networks}
+    client.networks.return_value = [
+        {"Name": "host", "Id": "local_host_id", "Scope": "local"},
+        {"Name": "none", "Id": "local_none_id", "Scope": "local"},
+        {"Name": "overlay_net", "Id": "overlay_id", "Scope": "swarm"},
+    ]
+    client.inspect_network.side_effect = inspect_network
+    return client
+
+
+def test_get_networks_names_ids_uses_swarm_scoped_predefined_network(
+    mocker: t.Any,
+) -> None:
+    client = _create_network_client(
+        mocker,
+        ["host", {"name": "overlay_net"}],
+        {"host": {"Name": "host", "Id": "swarm_host_id", "Scope": "swarm"}},
+    )
+    manager = docker_swarm_service.DockerServiceManager(client=client)
+    network_ids = manager.get_networks_names_ids()
+    assert network_ids["host"] == "swarm_host_id"
+    assert network_ids["overlay_net"] == "overlay_id"
+    client.inspect_network.assert_called_once_with("host", scope="swarm")
+
+
+def test_get_networks_names_ids_without_swarm_scoped_network(mocker: t.Any) -> None:
+    client = _create_network_client(mocker, [{"name": "none"}], {})
+    manager = docker_swarm_service.DockerServiceManager(client=client)
+    assert manager.get_networks_names_ids()["none"] == "local_none_id"
+
+
+def test_get_networks_names_ids_no_lookup_when_not_requested(mocker: t.Any) -> None:
+    client = _create_network_client(mocker, None, {})
+    manager = docker_swarm_service.DockerServiceManager(client=client)
+    assert manager.get_networks_names_ids()["host"] == "local_host_id"
+    client.inspect_network.assert_not_called()
+
+
+def test_get_networks_names_ids_skips_invalid_network_entries(
+    mocker: t.Any,
+) -> None:
+    client = _create_network_client(mocker, [[1, 2, 3], {"foo": "bar"}], {})
+    manager = docker_swarm_service.DockerServiceManager(client=client)
+    assert manager.get_networks_names_ids()["host"] == "local_host_id"
+    client.inspect_network.assert_not_called()
+
+
 def test_combine_command_args() -> None:
     """command + args combine into a single argv list for CLI-compatible mode."""
     combine = docker_swarm_service._combine_command_args

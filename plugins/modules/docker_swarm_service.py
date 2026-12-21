@@ -2571,7 +2571,31 @@ class DockerServiceManager:
         return f"{name}@{digest}"
 
     def get_networks_names_ids(self) -> dict[str, str]:
-        return {network["Name"]: network["Id"] for network in self.client.networks()}
+        networks = self.client.networks()
+        network_ids = {network["Name"]: network["Id"] for network in networks}
+        if self.client.docker_py_version < LooseVersion(
+            "2.6.0"
+        ) or self.client.docker_api_version < LooseVersion("1.31"):
+            return network_ids
+        # The daemon only lists the local scoped variants of predefined networks
+        # such as 'host', while services always reference the swarm scoped ones.
+        # Look up the swarm scoped network for requested networks that resolved
+        # to a local scoped network, so that we compare against the right ID.
+        local_names = {
+            network["Name"] for network in networks if network.get("Scope") == "local"
+        }
+        for network in self.client.module.params.get("networks") or []:
+            name = network.get("name") if isinstance(network, dict) else network
+            # Invalid entries are reported later by get_docker_networks().
+            if not isinstance(name, str) or name not in local_names:
+                continue
+            try:
+                swarm_network = self.client.inspect_network(name, scope="swarm")
+            except NotFound:
+                continue
+            if swarm_network.get("Scope") == "swarm":
+                network_ids[name] = swarm_network["Id"]
+        return network_ids
 
     def get_missing_secret_ids(self) -> dict[str, str]:
         """
