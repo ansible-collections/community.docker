@@ -1,0 +1,2 @@
+bugfixes:
+  - "docker_container, docker_swarm_service - ignore comment lines with leading whitespace in ``env_file``; previously they were added to the environment with a key starting with ``#``, or caused an error if they did not contain ``=`` (https://github.com/ansible-collections/community.docker/pull/1354)."
