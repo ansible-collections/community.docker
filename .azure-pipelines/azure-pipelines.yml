@@ -140,6 +140,16 @@ stages:
               test: ansible-test-integration-devel-rhel-9.8-azp-4
             - name: RHEL 9.8 + group 5
               test: ansible-test-integration-devel-rhel-9.8-azp-5
+            - name: Ubuntu 26.04 + group 1
+              test: ansible-test-integration-devel-ubuntu-26.04-azp-1
+            - name: Ubuntu 26.04 + group 2
+              test: ansible-test-integration-devel-ubuntu-26.04-azp-2
+            - name: Ubuntu 26.04 + group 3
+              test: ansible-test-integration-devel-ubuntu-26.04-azp-3
+            - name: Ubuntu 26.04 + group 4
+              test: ansible-test-integration-devel-ubuntu-26.04-azp-4
+            - name: Ubuntu 26.04 + group 5
+              test: ansible-test-integration-devel-ubuntu-26.04-azp-5
 
   - stage: Summary
     condition: succeededOrFailed()
