@@ -15,6 +15,7 @@ action_groups:
     - docker_container_copy_into
     - docker_container_exec
     - docker_container_info
+    - docker_containers_info
     - docker_host_info
     - docker_image
     - docker_image_build
