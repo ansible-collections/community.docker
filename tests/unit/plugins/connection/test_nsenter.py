@@ -26,10 +26,9 @@ def _run_command(options: dict[str, t.Any]) -> bytes:
     popen = mock.MagicMock()
     popen.return_value.__enter__.return_value = process
 
-    with mock.patch(
-        "ansible_collections.community.docker.plugins.connection.nsenter.subprocess.Popen",
-        popen,
-    ):
+    # The plugin loader of ansible-core 2.17 does not make the plugin module an attribute of its
+    # parent package, so patch subprocess itself instead of going through the plugin's module path.
+    with mock.patch("subprocess.Popen", popen):
         rc, stdout, stderr = conn.exec_command("/bin/true", sudoable=False)
 
     assert (rc, stdout, stderr) == (0, b"out", b"err")
