@@ -20,6 +20,8 @@
         name: "{{ item }}"
         image: "{{ docker_test_image_alpine }}"
         command: '/bin/sh -c "sleep 10m"'
+        labels:
+          ansible-docker-test-run: "{{ cname_1 }}"
         state: started
         force_kill: true
       loop:
@@ -27,8 +29,10 @@
         - "{{ cname_2 }}"
         - "{{ cname_3 }}"
 
-    - name: Inspect present containers
+    - name: Inspect test containers
       community.docker.docker_containers_info:
+        filters:
+          label: "ansible-docker-test-run={{ cname_1 }}"
       register: result
     - name: Dump docker_containers_info result
       ansible.builtin.debug: var=result
@@ -47,15 +51,21 @@
     - ansible.builtin.assert:
         that:
           - "'containers' in result"
-          - "result.containers is truthy"
+          - >-
+            result.containers | map(attribute='Name') | sort
+            == ['/' ~ cname_1, '/' ~ cname_2, '/' ~ cname_3] | sort
 
     - ansible.builtin.assert:
         that:
-          - "result.containers | difference(docker_inspect_result) | length == 0"
-          - "docker_inspect_result | difference(result.containers) | length == 0"
-          - "result.containers | community.general.remove_keys(target=remove_toplevel_keys) | difference(docker_inspect_result | community.general.remove_keys(target=remove_toplevel_keys)) | length == 0"
-          - "result.containers | community.general.remove_keys(target=remove_network_settings_keys) | difference(docker_inspect_result | community.general.remove_keys(target=remove_network_settings_keys)) | length == 0"
+          - >-
+            actual_containers | community.general.remove_keys(target=remove_toplevel_keys)
+            == expected_containers | community.general.remove_keys(target=remove_toplevel_keys)
+          - >-
+            actual_containers | map(attribute='NetworkSettings') | list | community.general.remove_keys(target=remove_network_settings_keys)
+            == expected_containers | map(attribute='NetworkSettings') | list | community.general.remove_keys(target=remove_network_settings_keys)
       vars:
+        actual_containers: "{{ result.containers | sort(attribute='Id') }}"
+        expected_containers: "{{ docker_inspect_result | sort(attribute='Id') }}"
         remove_toplevel_keys:
           - GraphDriver
           - ImageManifestDescriptor
