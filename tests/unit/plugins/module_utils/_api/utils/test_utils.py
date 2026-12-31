@@ -406,7 +406,7 @@ class ParseRepositoryTagTest(unittest.TestCase):
             f"sha256:{self.sha}",
         )
 
-            
+
 class ParseDeviceTest(unittest.TestCase):
     def test_dict(self) -> None:
         devices = parse_devices(
