@@ -358,7 +358,55 @@ class ParseRepositoryTagTest(unittest.TestCase):
             f"sha256:{self.sha}",
         )
 
+    def test_index_image_tag_sha(self) -> None:
+        assert parse_repository_tag(f"root:tag@sha256:{self.sha}") == (
+            "root",
+            f"sha256:{self.sha}",
+        )
 
+    def test_index_user_image_tag_sha(self) -> None:
+        assert parse_repository_tag(f"user/repo:tag@sha256:{self.sha}") == (
+            "user/repo",
+            f"sha256:{self.sha}",
+        )
+
+    def test_private_reg_image_tag_sha(self) -> None:
+        assert parse_repository_tag(f"url:5000/repo:tag@sha256:{self.sha}") == (
+            "url:5000/repo",
+            f"sha256:{self.sha}",
+        )
+
+    def test_private_reg_user_image_tag_sha(self) -> None:
+        assert parse_repository_tag(f"url:5000/user/repo:tag@sha256:{self.sha}") == (
+            "url:5000/user/repo",
+            f"sha256:{self.sha}",
+        )
+
+    def test_index_image_dotted_tag_sha(self) -> None:
+        assert parse_repository_tag(f"nginx:1.25.3@sha256:{self.sha}") == (
+            "nginx",
+            f"sha256:{self.sha}",
+        )
+
+    def test_ipv6_reg_image_sha(self) -> None:
+        assert parse_repository_tag(f"[::1]:5000/repo@sha256:{self.sha}") == (
+            "[::1]:5000/repo",
+            f"sha256:{self.sha}",
+        )
+
+    def test_ipv6_reg_image_tag_sha(self) -> None:
+        assert parse_repository_tag(f"[::1]:5000/repo:tag@sha256:{self.sha}") == (
+            "[::1]:5000/repo",
+            f"sha256:{self.sha}",
+        )
+
+    def test_index_image_empty_tag_sha(self) -> None:
+        assert parse_repository_tag(f"repo:@sha256:{self.sha}") == (
+            "repo:",
+            f"sha256:{self.sha}",
+        )
+
+            
 class ParseDeviceTest(unittest.TestCase):
     def test_dict(self) -> None:
         devices = parse_devices(
