@@ -156,6 +156,7 @@ options:
   force_update:
     description:
       - Force update even if no changes require it.
+      - You must still specify O(image) when O(state=present).
       - Corresponds to the C(--force) option of C(docker service update).
     type: bool
     default: false
@@ -210,6 +211,7 @@ options:
   image:
     description:
       - Service image path and tag.
+      - Required when O(state=present) (the default), even when O(force_update=true).
       - Corresponds to the C(IMAGE) parameter of C(docker service create).
     type: str
   init:
