@@ -244,7 +244,7 @@ def parse_repository_tag(repo_name: str) -> tuple[str, str | None]:
         repo_parts = parts[0].rsplit(":", 1)
         if len(repo_parts) == 2 and repo_parts[1] and "/" not in repo_parts[1]:
             return repo_parts[0], parts[1]
-            return parts[0], parts[1]
+        return parts[0], parts[1]
     parts = repo_name.rsplit(":", 1)
     if len(parts) == 2 and "/" not in parts[1]:
         return parts[0], parts[1]
