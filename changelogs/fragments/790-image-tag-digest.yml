@@ -1,0 +1,3 @@
+bugfixes:
+  - "docker_container and image modules - strip the tag when parsing image references containing both a tag and a digest so local image lookup works as expected, and use ``@`` when formatting digest references in ``docker_image_remove`` and ``docker_image_export`` (https://github.com/ansible-collections/community.docker/issues/790)."
+  
