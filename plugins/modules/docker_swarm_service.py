@@ -210,6 +210,7 @@ options:
   image:
     description:
       - Service image path and tag.
+      - Required when O(state=present) (the default).
       - Corresponds to the C(IMAGE) parameter of C(docker service create).
     type: str
   init:
