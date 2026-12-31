@@ -173,7 +173,7 @@ class ImageRemover(DockerBaseClass):
             image = self.client.find_image(name, self.tag)
             if self.tag:
                 sep = "@" if is_image_name_id(self.tag) else ":"
-                  name = f"{self.name}{sep}{self.tag}"
+                name = f"{self.name}{sep}{self.tag}"
 
         diff: dict[str, t.Any] = {}
         if self.diff:
