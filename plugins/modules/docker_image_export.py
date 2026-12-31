@@ -165,8 +165,9 @@ class ImageExportManager(DockerBaseClass):
                 repo, repo_tag = parse_repository_tag(name)
                 if not repo_tag:
                     repo_tag = self.tag
+                sep = "@" if repo_tag and is_image_name_id(repo_tag) else ":"
                 self.names.append(
-                    {"name": repo, "tag": repo_tag, "joined": f"{repo}:{repo_tag}"}
+                    {"name": repo, "tag": repo_tag, "joined": f"{repo}{sep}{repo_tag}"}
                 )
 
         if not self.names:
