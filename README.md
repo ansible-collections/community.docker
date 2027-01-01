@@ -74,6 +74,7 @@ If you use the Ansible package and do not update collections independently, use 
     - community.docker.docker_container_copy_into: copy a file into a Docker container
     - community.docker.docker_container_exec: run commands in Docker containers
     - community.docker.docker_container_info: retrieve information on Docker containers
+    - community.docker.docker_containers_info: retrieve information on all Docker containers
     - community.docker.docker_host_info: retrieve information on the Docker daemon
     - community.docker.docker_image: manage Docker images
     - community.docker.docker_image_build: build Docker images using Docker buildx
