@@ -221,7 +221,7 @@ class DockerVolumeManager:
             else:
                 for key, value in self.parameters.driver_options.items():
                     if (
-                        not self.existing_volume["Options"].get(key)
+                        key not in self.existing_volume["Options"]
                         or value != self.existing_volume["Options"][key]
                     ):
                         differences.add(
