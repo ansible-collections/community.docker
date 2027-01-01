@@ -1,0 +1,2 @@
+bugfixes:
+  - "docker_stack - fix crash when only the ``UpdatedAt`` and ``Version`` fields of a service changed (https://github.com/ansible-collections/community.docker/pull/1358)."
