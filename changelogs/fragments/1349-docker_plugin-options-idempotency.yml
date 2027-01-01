@@ -1,0 +1,2 @@
+bugfixes:
+  - "docker_plugin - fix idempotency of ``plugin_options`` with non-string values such as booleans or integers, and with empty values; the module no longer reports a change and reconfigures the plugin on every run (https://github.com/ansible-collections/community.docker/pull/1349)."
