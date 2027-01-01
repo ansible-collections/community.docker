@@ -587,6 +587,7 @@ class ServicesManager(BaseComposeManager):
         return all(
             container["State"] in ("created", "exited", "stopped", "killed")
             for container in self.list_containers_raw()
+            if not self.services or container["Service"] in self.services
         )
 
     def cmd_stop(self) -> dict[str, t.Any]:

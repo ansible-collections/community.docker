@@ -1,0 +1,2 @@
+bugfixes:
+  - docker_compose_v2 - avoid reporting changes for already stopped services when another service in the project is still running (https://github.com/ansible-collections/community.docker/pull/1359).
