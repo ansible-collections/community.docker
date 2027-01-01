@@ -1,0 +1,2 @@
+bugfixes:
+  - docker_volume - avoid recreating volumes with ``recreate=options-changed`` when a driver option is already set to the requested empty string (https://github.com/ansible-collections/community.docker/pull/1360).
