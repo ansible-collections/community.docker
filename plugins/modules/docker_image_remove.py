@@ -172,7 +172,8 @@ class ImageRemover(DockerBaseClass):
         else:
             image = self.client.find_image(name, self.tag)
             if self.tag:
-                name = f"{self.name}:{self.tag}"
+                sep = "@" if is_image_name_id(self.tag) else ":"
+                name = f"{self.name}{sep}{self.tag}"
 
         diff: dict[str, t.Any] = {}
         if self.diff:
@@ -229,7 +230,7 @@ class ImageRemover(DockerBaseClass):
             if self.diff:
                 diff["after"] = self.get_diff_state({})
 
-        elif is_image_name_id(self.tag):
+        elif self.tag and is_image_name_id(self.tag):
             untagged.append(name)
             if (
                 len(image.get("RepoTags") or []) < 1
